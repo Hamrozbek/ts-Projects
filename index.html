@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+  <link rel="stylesheet" href="./main.css" />
+  <style type="text/tailwindcss"></style>
+</head>
+
+<body class="m-0 p-0">
+  <video autoplay muted loop class="fixed top-0 left-0 w-full h-full object-cover -z-10">
+    <source src="./vedio.mp4" type="video/mp4" />
+  </video>
+
+  <div class="relative z-10">
+    <!-- Header -->
+    <div
+      class="containers sticky top-0 z-50 backdrop-blur-md bg-black/60 flex items-center justify-between px-[10px] md:px-[30px] text-white border-b md:py-[20px] py-[10px]">
+      <!-- Logo -->
+      <div class="font-bold text-lg md:hidden">MyShop</div>
+
+      <!-- Desktop categories -->
+      <div class="hidden md:flex gap-5 containers category-list"></div>
+
+      <!-- Hamburger -->
+      <button id="menu-btn" class="md:hidden text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-list"
+          viewBox="0 0 16 16">
+          <path fill-rule="evenodd"
+            d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu"
+      class="hidden fixed top-0 right-0 w-full h-full bg-black/80 text-white flex flex-col gap-4 p-5 z-50">
+      <button id="close-btn" class="self-end text-xl">✕</button>
+      <div id="mobile-category-list" class="category-list flex flex-col gap-3"></div>
+    </div>
+
+    <!-- Product list -->
+    <ul class="containers list flex flex-wrap text-white justify-center py-5 px-2 gap-[30px]"></ul>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script type="module" src="./main.js"></script>
+</body>
+
+</html>
