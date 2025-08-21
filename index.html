@@ -15,34 +15,39 @@
   </video>
 
   <div class="relative z-10">
-    <!-- Header -->
-    <div
-      class="containers sticky top-0 z-50 backdrop-blur-md bg-black/60 flex items-center justify-between px-[10px] md:px-[30px] text-white border-b md:py-[20px] py-[10px]">
-      <!-- Logo -->
-      <div class="font-bold text-lg md:hidden">MyShop</div>
+    <header class="containers sticky top-0 z-50 backdrop-blur-md bg-black/60 px-[10px] md:px-[30px] text-white border-b md:py-[20px] py-[10px]">
+      <div class="flex items-center justify-between">
+        <div class="font-bold text-lg md:hidden">MyShop</div>
+        <!-- Desktop menu -->
+        <nav class="hidden md:flex gap-5 containers category-list"></nav>
+        <!-- Mobile menu button -->
+        <button id="menu-btn" class="md:hidden text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-list"
+            viewBox="0 0 16 16">
+            <path fill-rule="evenodd"
+              d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5" />
+          </svg>
+        </button>
+      </div>
 
-      <!-- Desktop categories -->
-      <div class="hidden md:flex gap-5 containers category-list"></div>
-
-      <!-- Hamburger -->
-      <button id="menu-btn" class="md:hidden text-white">
-        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-list"
-          viewBox="0 0 16 16">
-          <path fill-rule="evenodd"
-            d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5" />
-        </svg>
-      </button>
-    </div>
+      <div class="w-full flex flex-wrap justify-between md:justify-center mt-4 gap-3">
+        <input type="text" placeholder="Search products..." class="w-[200px] md:w-[500px] border-[1px] border-white px-2 md:px-4 py-[2px] md:py-1 rounded-md outline-none" id="search-input" />
+        <select id="sort-select" class="p-[3px] md:p-2 rounded-md border text-white outline-none backdrop-blur-md bg-black/40">
+          <option class="text-[10px] md:text-[18px]" value="">Sort by price</option>
+          <option class="text-[10px] md:text-[18px]" value="asc">Low → High</option>
+          <option class="text-[10px] md:text-[18px]" value="desc">High → Low</option>
+        </select>
+      </div>
+    </header>
 
     <!-- Mobile menu -->
-    <div id="mobile-menu"
-      class="hidden fixed top-0 right-0 w-full h-full bg-black/80 text-white flex flex-col gap-4 p-5 z-50">
+    <div id="mobile-menu" class="hidden fixed top-0 right-0 w-full h-full bg-black/80 text-white flex flex-col gap-4 p-5 z-50">
       <button id="close-btn" class="self-end text-xl">✕</button>
       <div id="mobile-category-list" class="category-list flex flex-col gap-3"></div>
     </div>
 
-    <!-- Product list -->
-    <ul class="containers list flex flex-wrap text-white justify-center py-5 px-2 gap-[30px]"></ul>
+    <!-- Products list -->
+    <ul class="containers list flex flex-wrap text-white justify-center py-5 gap-[30px]"></ul>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
